@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my Wife ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:black;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+}
+
+/* Stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  max-width:350px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff4e50;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:20px;
+  font-size:16px;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+.heart{
+  position:absolute;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-10vh);
+    opacity:0;
+  }
+}
+
+.hidden{
+  display:none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2 id="title">Jasmine...</h2>
+
+<p id="text">Before anything Happy valentine's day and Now... put your hand on your heart.</p>
+
+<button onclick="start()">Start</button>
+
+<button id="hugBtn" class="hidden" onclick="hug()">🤗 Hug Me</button>
+
+<button id="secretBtn" class="hidden" onclick="secret()">🔒 Unlock Secret</button>
+
+<button id="yesBtn" class="hidden" onclick="yes()">YES ❤️</button>
+
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946f3c1c75.mp3">
+</audio>
+
+<!-- Heartbeat -->
+<audio id="heartbeat">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e1a7c1f4.mp3">
+</audio>
+
+<script>
+
+/* Create stars */
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDuration=(Math.random()*2+1)+"s";
+  document.body.appendChild(star);
+}
+
+let step=0;
+
+const story=[
+
+"Out of 8 billion people... I found you.",
+
+"You became my happiness... my peace... my home.",
+
+"Six months with you is the best chapter of my life.",
+
+"Distance tested us... but never broke us.",
+
+"My heart beats only for you..."
+
+];
+
+function type(text){
+
+  let el=document.getElementById("text");
+  el.innerHTML="";
+  let i=0;
+
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,40);
+    }
+  }
+
+  typing();
+}
+
+function start(){
+
+  document.getElementById("music").play();
+  next();
+
+}
+
+function next(){
+
+  if(step<story.length){
+
+    type(story[step]);
+    step++;
+
+  }else{
+
+    document.getElementById("heartbeat").play();
+
+    document.getElementById("title").innerHTML="This is my truth...";
+    type("I don't just love you. I choose you. Every day. Forever.");
+
+    document.getElementById("hugBtn").classList.remove("hidden");
+    document.getElementById("secretBtn").classList.remove("hidden");
+
+    hearts();
+
+  }
+
+}
+
+function hug(){
+
+  document.getElementById("title").innerHTML="🤗";
+  type("Close your eyes... and feel my arms around you.");
+
+}
+
+function secret(){
+
+  document.getElementById("title").innerHTML="My Secret";
+  type("My future is meaningless without you in it.");
+
+  document.getElementById("yesBtn").classList.remove("hidden");
+
+}
+
+function yes(){
+
+  document.getElementById("title").innerHTML="❤️ Jasmine...";
+  type("Will you stay with me and keep loving me forever?");
+
+  hearts();
+
+}
+
+function hearts(){
+
+  for(let i=0;i<50;i++){
+
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+
+    document.body.appendChild(heart);
+
+  }
+
+}
+
+/* Tap anywhere */
+document.body.addEventListener("click",function(e){
+
+  if(e.target.tagName==="BUTTON") return;
+
+  next();
+
+});
+
+</script>
+
+</body>
+</html>
